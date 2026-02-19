@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/finallogin1.css">
+    <title>login</title>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form id="signup-form">
+                <h1>Create Account</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+              
+                <label for="orgName">Organization Name</label>
+                <input type="text" id="orgName" placeholder="Organization Name">
+
+                <label for="orgEmail">Email</label>
+                <input type="email" id="orgEmail" placeholder="Email">
+
+                <label for="orgPassword">Create Password</label>
+                <input type="password" id="orgPassword" placeholder="New Password">
+
+                <label for="orgConfirmPassword">Confirm Password</label>
+                <input type="password" id="orgConfirmPassword" placeholder="Confirm Password">
+
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+        <div class="form-container sign-in">
+            <form id="signin-form">
+                <h1>Sign In</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <label for="email-signin">Email</label>
+                <input type="email" id="email-signin" placeholder="Email">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Password">
+                <a href="#">Forgot Your Password?</a>
+                <button type="submit" id="sign-in" >Sign In</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Enter your personal details to use all of site features</p>
+                    <button type="button" class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Register with your personal details to use all of site features</p>
+                    <button type="button" class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const registerBtn = document.getElementById('register');
+        const loginBtn = document.getElementById('login');
+
+        registerBtn.addEventListener('click', () => {
+            container.classList.add("active");
+        });
+
+        loginBtn.addEventListener('click', () => {
+            container.classList.remove("active");
+        });
+
+        function nextpage() {
+            var birthDate = document.getElementById("birthDate").value;
+
+            function calculateAge(birthDate) {
+                const currentDate = new Date();
+                const birthDateObj = new Date(birthDate);
+                let age = currentDate.getFullYear() - birthDateObj.getFullYear();
+
+                if (currentDate < new Date(currentDate.getFullYear(), birthDateObj.getMonth(), birthDateObj.getDate())) {
+                    age--;
+                }
+                return age;
+            }
+
+            var age = calculateAge(birthDate);
+
+            if (age <= 18) {
+                window.location.href = "project\home.html";
+            } else {
+                window.location.href = "project\home.html";
+            }
+
+            return false; // Prevent form submission
+        }
+    </script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js";
+        import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js";
+
+            const firebaseConfig = {
+        apiKey: "AIzaSyA7ffiK7-kpaPVw-3S_KD5QgvUpIYErySg",
+        authDomain: "bloodlifecenter.firebaseapp.com",
+        projectId: "bloodlifecenter",
+        storageBucket: "bloodlifecenter.firebasestorage.app",
+        messagingSenderId: "811868551963",
+        appId: "1:811868551963:web:c1c676e200e04ec7d671be"
+        };
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth();
+        const db = getDatabase(app);
+
+        // Sign-Up for Organizations
+        document.getElementById("signup-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const orgName = document.getElementById("orgName").value;
+            const orgEmail = document.getElementById("orgEmail").value;
+            const orgPassword = document.getElementById("orgPassword").value;
+            const orgConfirmPassword = document.getElementById("orgConfirmPassword").value;
+
+            if (orgPassword !== orgConfirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            try {
+                // Create Organization Account
+                const userCredential = await createUserWithEmailAndPassword(auth, orgEmail, orgPassword);
+                const user = userCredential.user;
+
+                // Save Organization Data to Firebase
+                await set(ref(db, "organizations/" + user.uid), {
+                    'org-name': orgName,
+                    'org-email': orgEmail
+                });
+
+                // Send Email Verification
+                await sendEmailVerification(user);
+                alert("Account created! Please verify your email.");
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        // Sign-In for Organizations
+        document.getElementById("signin-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const orgEmail = document.getElementById("email-signin").value;
+            const orgPassword = document.getElementById("password").value;
+
+            try {
+                // Sign In the Organization
+                const userCredential = await signInWithEmailAndPassword(auth, orgEmail, orgPassword);
+                const user = userCredential.user;
+
+                if (!user.emailVerified) {
+                    await sendEmailVerification(user);
+                    alert("Verification link sent. Please verify your email.");
+                } else {
+                    alert("Sign-in successful!");
+                    window.location.href="index.html";
+                }
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+    </script>
+</body>
+
+</html>

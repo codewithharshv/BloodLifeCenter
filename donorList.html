@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donor Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .btn-request, .btn-cancel {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-request {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-request:hover {
+            background-color: #218838;
+        }
+
+        .btn-cancel {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #c82333;
+        }
+
+        .btn-disabled {
+            background-color: #6c757d;
+            color: white;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Blood Donor Dashboard</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Blood Group</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="donor-table">
+                <!-- Data will be populated from Firebase -->
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
+        import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+        apiKey: "AIzaSyA7ffiK7-kpaPVw-3S_KD5QgvUpIYErySg",
+        authDomain: "bloodlifecenter.firebaseapp.com",
+        projectId: "bloodlifecenter",
+        storageBucket: "bloodlifecenter.firebasestorage.app",
+        messagingSenderId: "811868551963",
+        appId: "1:811868551963:web:c1c676e200e04ec7d671be"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const auth = getAuth(app);
+
+        // Fetch and display donor data
+        async function loadDonorData() {
+            const donorsRef = ref(database, 'donors');
+            const snapshot = await get(donorsRef);
+
+            const donorTable = document.getElementById('donor-table');
+            donorTable.innerHTML = ""; // Clear any existing data
+
+            if (snapshot.exists()) {
+                const donors = snapshot.val();
+                for (const donorId in donors) {
+                    const donor = donors[donorId];
+
+                    // Fetch user details using the donor's userId
+                    const userRef = ref(database, 'users/' + donorId);
+                    const userSnapshot = await get(userRef);
+
+                    if (userSnapshot.exists()) {
+                        const userData = userSnapshot.val();
+
+                        // Calculate age based on birthDate
+                        const birthDate = new Date(userData.birthDate);
+                        const age = calculateAge(birthDate);
+
+                        // Prepare donor row data
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${userData.name}</td>
+                            <td>${age}</td>
+                            <td>${userData.bloodGroup}</td>
+                            <td>${userData.location}</td>
+                            <td>
+                                <button class="btn-request" id="request-btn-${donorId}">Request Blood</button>
+                            </td>
+                        `;
+                        donorTable.appendChild(row);
+
+                        // Add event listener to the "Request Blood" button
+                        const requestBtn = document.getElementById(`request-btn-${donorId}`);
+                        requestBtn.addEventListener('click', () => handleRequest(userData.name, userData.bloodGroup, donorId));
+                    }
+                }
+            } else {
+                alert("No donor data found.");
+            }
+        }
+
+        // Function to calculate age from birthdate
+        function calculateAge(birthDate) {
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const month = today.getMonth();
+            if (month < birthDate.getMonth() || (month === birthDate.getMonth() && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        // Handle the Request Blood Button click
+        function handleRequest(donorName, bloodGroup, donorId) {
+            const currentUser = auth.currentUser;  // Get the currently logged-in user
+
+            if (currentUser) {
+                const requestDate = new Date().toISOString();  // Get the current date in ISO format
+                const userId = currentUser.uid;  // Get logged-in user's ID
+
+                // Create a new request entry in the database under the "requests" node
+                const requestRef = ref(database, 'requests/' + new Date().getTime());  // Using timestamp as unique key
+                set(requestRef, {
+                    donorId: donorId,
+                    requestDate: requestDate,
+                    userId: userId
+                });
+
+                // Provide feedback to the user
+                alert(`Blood request for ${donorName} (${bloodGroup}) has been successfully placed!`);
+            } else {
+                alert("You must be logged in to make a request.");
+            }
+        }
+
+        // Load donor data on page load
+        window.onload = loadDonorData;
+    </script>
+</body>
+</html>

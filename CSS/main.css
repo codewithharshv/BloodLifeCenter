@@ -1,0 +1,105 @@
+
+*{margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+/* Body and Page Setup */
+body {
+font-family: 'Arial', sans-serif;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background-image:url("/img/WhatsApp\ Image\ 2024-12-04\ at\ 1.30.25\ PM.jpeg") ;
+color: white;
+text-align: center;
+}
+
+/* Main Container */
+.container {
+transform: translateY(-10%);
+background-color:rgba(233, 233, 232, 0.8);
+padding: 30px;
+border-radius: 15px;
+box-shadow: 0 5px 15px rgb(127, 124, 124);
+width: 100%;
+max-width: 600px;
+}
+
+h1 {
+font-size: 3rem;
+margin-bottom: 20px;
+color:rgb(66, 64, 64)
+}
+h1 > .blood {
+    color: rgba(255, 0, 0, 0.9);
+    
+}
+p {
+font-size: 1.2rem;
+margin-bottom: 40px;
+}
+
+/* Button Styles */
+.option-btn {
+/* background-color: rgba(255, 0, 0, 0.9); */
+background-color: #f7931e;
+color: white;
+padding: 20px 40px;
+font-size: 1.2rem;
+text-transform: uppercase;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+margin: 10px;
+width: 100%;
+max-width: 250px;
+transition: background-color 0.3s ease;
+transition: 0.25s;
+}
+
+.option-btn:hover {
+    box-shadow: rgba(130, 129, 133, 0.5) 0 1px 30px;
+    transition-duration: .1s;
+background-color: #cb8a30;
+}
+
+.option-btn:active {
+background-color: #f7931e;
+transform: scale(0.9);
+
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+h1 {
+    font-size: 2.5rem;
+}
+
+.container {
+    padding: 20px;
+    max-width: 90%;
+}
+
+.option-btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    width: 100%;
+}
+}
+
+@media (max-width: 480px) {
+h1 {
+    font-size: 2rem;
+}
+
+.container {
+    padding: 15px;
+}
+
+.option-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+}

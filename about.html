@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>about us </title>
+  <link rel="stylesheet" href="./CSS/about.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Coda:wght@400;800&display=swap" rel="stylesheet">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+  const zoomInElements = document.querySelectorAll('.zoomIn');
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (entry.intersectionRatio >= 0.04) {
+          entry.target.classList.add('in-viewport');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+  }, {
+    threshold: 0.04
+  });
+
+  zoomInElements.forEach(element => {
+    observer.observe(element);
+  });
+});
+
+  </script>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo"><span>BLood</span> LIfe Center</div>
+    <nav class="nav-links">
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html  ">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a
+            href="mailto:bloodline.center08@gmail.com?subject=Contact%20Us&body=Hello%2C%20I%20would%20like%20to%20get%20in%20touch...">Contact</a>
+        </li>
+        <li><a href="./main.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="about-box zoomIn">
+      <h1>About us</h1>
+    </div>
+    <!-- --------- -->
+
+    <div class="container1">
+
+      <div class="box-left "> <!--this is left box -->
+        <div class="main-title"><p><span>Welcome </span> to Blood Life Center</p></div>
+        <div class="description "><p>We believe that every drop of blood counts. Our mission is to revolutionize the blood
+          donation process, making it more accessible, efficient, and impactful for everyone involved — from donors to
+          patients and medical professionals.</p></div>
+      </div>
+      
+
+      <div class="box-right">
+        <img src="./img/blood.webp" alt="">
+      </div> <!--this is right box for image -->
+    </div>
+
+
+    <!-- Part 2 -->
+    <div class="horizontal-part-two">
+      <div class="title-head">
+        <p>Our Mission</p>
+      </div>
+      <div class="desc-box2">
+        We are committed to bridging the gap between blood donors and recipients while improving the efficiency and
+        reliability of the donation process. Through our app, we strive to create a robust support system that not only
+        encourages more people to donate blood but also makes the experience safe, simple, and rewarding for everyone.
+      </div>
+    </div>
+
+    <!-- Part 3 -->
+    <div class="container-three">
+      <div class="top">
+        <div class="box">
+          <h2> Fast and Easy Access to Potential Donors</h2>
+          <p>Our app provides instant access to a vast network of registered blood donors, ensuring that blood banks can
+            easily find suitable donors when demand arises. With just a few taps, blood banks can send donation requests
+            to the most eligible donors in their area, significantly reducing wait times and ensuring timely
+            availability of blood.
+
+          </p>
+        </div>
+        <div class="box">
+          <h2>Reward System for Frequent Donors</h2>
+          <p>To show appreciation for their life-saving contributions, the app offers a reward system for regular
+            donors. By donating blood regularly, users earn points that can be redeemed for various benefits, such as
+            health check-ups, gift cards, and more. This system not only encourages frequent donations but also helps to
+            keep donors motivated and engaged.</p>
+        </div>
+      </div>
+      <div class="bottom">
+        <p>In a world where every second counts, the Blood Life Center is your partner in saving lives. Our platform
+          connects you to a community of donors, healthcare professionals, and blood banks, ensuring a seamless
+          experience for all involved</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <!-- <div class="footer-elements">
+      <div class="box1"></div>
+      <div class="box2"></div>
+      <div class="box3"></div>
+    </div> -->
+    <div class="footer-container">
+
+      <!-- Left Section: Copyright & Legal Links -->
+      <div class="footer-item">
+        <p>&copy; 2024 Blood Life Center. All rights reserved. |
+          <a href="/terms">Terms of Service</a> |
+          <a href="/privacy">Privacy Policy</a>
+        </p>
+      </div>
+    </div>
+    </div>
+    </div>
+
+  </footer>
+</body>
+
+</html>

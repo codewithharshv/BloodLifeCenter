@@ -1,0 +1,354 @@
+
+*{
+  box-sizing: border-box;
+  margin:0;
+  padding: 0;
+}
+body {
+  height:1320px;
+  font-family: Arial, sans-serif;
+  
+  color: #333;
+  line-height: 1.6;
+  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #f7931e;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #d47c1a;
+  transform: scale(1.05);
+}
+
+.navbar {
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .logo {
+  
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: black;
+}
+.logo > span{
+  color: rgba(255, 0, 0, 0.9);
+}
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  margin: 0;
+}
+
+.nav-links a {
+  font-size: 1.2rem;
+  color: #333;
+  padding: 10px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: white;
+  background-color: #f7931e;
+  border-radius: 5px;
+}
+
+/* Main Section - Horizontal Divs */
+
+/* Zoom-in animation */
+.zoomIn {
+  -webkit-animation-name: zoomIn;
+  animation-name: zoomIn;
+  animation-duration: 1s; /* Set the duration of the animation */
+  animation-timing-function: ease-out; /* Optional: Set how the animation progresses */
+  animation-fill-mode: both; /* Keeps the final state after the animation ends */
+}
+
+@-webkit-keyframes zoomIn {
+  from {
+    opacity: 0;
+    -webkit-transform: scale3d(0.3, 0.3, 0.3);
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.about-box {
+
+  display: inline-block;
+  left: 30px;
+  margin-left: 20px;
+  margin-top: 20px;
+
+
+}
+
+.about-box>h1 {
+  font-size: 70px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 0;
+  color:#535050;
+  
+
+
+}
+
+/* .......... */
+
+.container1 {
+  padding:20px 20px;
+  width:auto;
+  height: auto;
+  display: flex;
+  margin-bottom:60px;
+}
+
+.box-left {
+  padding:20px 20px 20px 30px; 
+  border-top-left-radius: 10px;
+  border-bottom-left-radius:10px;
+  background-color: #f7931e;
+  max-width:60%;
+  height: auto;
+}
+
+.main-title>p {
+  padding:20px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 3rem;
+  margin:0;
+  color:#444141;
+
+ 
+}
+.description{
+  font-size: 1.4rem;
+  color: aliceblue;
+  padding:10px 20px;
+ 
+}
+
+
+.box-right > img{
+  border-top-right-radius: 10px;
+  border-bottom-right-radius:10px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* part 2 */
+/* main container top */
+.horizontal-part-two {
+  
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  margin: 0 20px 70px 20px;
+  padding:20px 50px;
+  background-color: rgba(202, 240, 248, 0.5);
+  height: auto;
+
+}
+
+
+
+
+.title-head>p {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: 100;
+  margin: 0;
+}
+
+.desc-box2 {
+
+
+  bottom: 50px;
+  width: 75%;
+  line-height: 40px;
+  color: #0077b6;
+  font-size: 1.2rem;
+  padding:30px;
+
+}
+
+/* three */
+
+.container-three {
+  
+  gap: 50px;
+  display: grid;
+  /* Use grid layout */
+  grid-template-rows: 1fr 1fr;
+  /* Divide height into 2 equal parts */
+  height: auto;
+  /* Set parent container's height */
+  width: 99%;
+  /* Set to 100% of the available width */
+  
+
+}
+
+.top {
+  
+  margin-left:20px;
+  display: flex;
+  justify-content: space-around;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  /* Optional, for better visual distinction */
+}
+
+/* top elements */
+.box {
+  padding:20px;
+  margin: 20px 30px 0 60px;
+}
+
+.box>h2 {
+  margin: 5px 0 0 0;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 2.5rem;
+  line-height: 40px;
+  padding-bottom:20px;
+}
+
+.box>p {
+  font-size: 1.2rem;
+  padding: 0 20px 0 20px 20px;
+  color: aliceblue;
+  text-align: left
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  margin:20px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #2196F3;
+  /* Optional, for better visual distinction */
+
+}
+
+.bottom>p {
+  font-size: 3.2rem;
+  line-height: 55px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  color: aliceblue;
+}
+
+.footer-elements {
+  height: 60px;
+  background-color: #1230AE;
+}
+
+/* footer */
+footer {
+  position: relative;
+  margin-top: 60px;
+  background-color: #333;
+  color: white;
+  font-size: 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-item {
+  flex: 1;
+  margin: 10px;
+  min-width: 250px;
+}
+
+.footer-item p {
+  font-size: 1rem;
+  color: #bbb;
+}
+
+.footer-item a {
+  color: #f7931e;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-item a:hover {
+  color: #fff;
+}
+
+
+
+
+.footer-links a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #f7931e;
+}

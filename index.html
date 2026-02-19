@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Blood life center</title>
+  <link rel="stylesheet" type="text/css" href="./CSS/home.css">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+  const elements = document.querySelectorAll('.fadeInUp');
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fadeInUp');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  elements.forEach(element => {
+    observer.observe(element);
+  });
+});
+
+  </script>
+
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo"><span>BLood</span> LIfe Center</div>
+    <nav class="nav-links">
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html  ">About</a></li>
+        
+        <li><a
+            href="mailto:bloodline.center08@gmail.com?subject=Contact%20Us&body=Hello%2C%20I%20would%20like%20to%20get%20in%20touch...">Contact</a>
+        </li>
+        <li><a href="./main.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <div class="container-top">
+      <div class="div1"><img src="./img/asset 4.jpeg" alt=""> </div>
+      <div class="div3"><img src="./img/bloodDrop.png" alt=""></div>
+      <div class="div2"><img src="./img/BeAhero.jpg" alt=""></div>
+
+    </div>
+
+    <!-- cards -->
+    <div class="service">
+
+      <div class="container">
+        <h2 class="section-heading">DashBoard</h2>
+        <div class="card-row">
+          <div class="card">
+            <div class="card-box">
+             <a id="myProfile" href="javascript:void(0)"> <img src="./img/rename.png" alt="Service 1" class="card-img-top"></a> 
+              <div class="card-body">
+                <h5 class="card-title">My profile</h5>
+
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-box">
+              <a href=""><img src="./img/info.png" alt="Service 2" class="card-img-top"></a>
+              <div class="card-body">
+                <h5 class="card-title">Check eligibility</h5>
+
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-box">
+             <a href=""> <img src="./img/reward.png" alt="Service 3" class="card-img-top"></a>
+              <div class="card-body">
+                <h5 class="card-title">Rewards</h5>
+
+              </div>
+            </div>
+          </div>
+          <div class="card ">
+            <div class="card-box">
+              <a href="./liiveCamps.html"><img src="./img/camps.webp" alt="Service 4" class="card-img-top" id="card-image-camp"></a>
+              <div class="card-body">
+                <h5 class="card-title">Live Camps</h5>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- card ended -->
+    <div class="container-mid ">
+      
+      <div class="main-box fadeInUp">
+        <div class="box-right  ">
+          <h2 class="ttitle">Blood Type and Compatibility</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Blood Type</th>
+                <th>Can Donate to</th>
+                <th>Can Receive From</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-red">O- (Universal Donor)</td>
+                <td>O-, A-, B-, AB</td>
+                <td>O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">O+</td>
+                <td>O+, A+, B+, AB+</td>
+                <td>O+, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">A-</td>
+                <td>A-, AB-</td>
+                <td>A-, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">A+</td>
+                <td>A+, AB+</td>
+                <td>A+, A-, O+, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">B-</td>
+                <td>B-, AB-</td>
+                <td>B-, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">B+</td>
+                <td>B+, AB+</td>
+                <td>B+, B-, O+, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">AB- (Universal Plasma Donor)</td>
+                <td>AB-, AB+</td>
+                <td>AB-, A-, B-, O-</td>
+              </tr>
+              <tr>
+                <td class="td-red">AB+</td>
+                <td>AB+</td>
+                <td>All blood types</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box-left">
+
+<h2 class="ttitle">Types of Blood Donation</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Type of Donation</th>
+            <th>Description</th>
+            <th>Usage</th>
+            <th>Process Duration</th>
+            <th>Frequency</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Whole Blood Donation</td>
+            <td>The donor gives a unit of whole blood, containing red blood cells, white blood cells, platelets, and plasma.</td>
+            <td>Used in emergencies or for patients requiring large volumes of blood, such as trauma victims or those undergoing surgery.</td>
+            <td>10-15 minutes</td>
+            <td>Every 8 weeks</td>
+        </tr>
+        <tr>
+            <td>Plasma Donation</td>
+            <td>The donor gives plasma, while other components like red blood cells and platelets are returned.</td>
+            <td>Used for patients with clotting disorders, burn victims, or those needing intravenous immunoglobulin (IVIG).</td>
+            <td>1-2 hours</td>
+            <td>Every 28 days</td>
+        </tr>
+        <tr>
+            <td>Platelet Donation</td>
+            <td>The donor gives only platelets, with red blood cells and plasma returned.</td>
+            <td>Used for patients undergoing chemotherapy, cancer treatments, or those with low platelet counts.</td>
+            <td>1-2 hours</td>
+            <td>Every 7 days, up to 24 times a year</td>
+        </tr>
+        <tr>
+            <td>Double Red Cell Donation</td>
+            <td>The donor gives two units of red blood cells while plasma and platelets are returned.</td>
+            <td>Used for patients with severe anemia or blood loss.</td>
+            <td>30-40 minutes</td>
+            <td>Every 16 weeks</td>
+        </tr>
+        <tr>
+            <td>Autologous Blood Donation</td>
+            <td>The donor donates blood for their own use, typically before scheduled surgery.</td>
+            <td>Used in surgeries where blood loss is expected, such as orthopedic or cardiac surgeries.</td>
+            <td>Varies based on the donor and procedure</td>
+            <td>Depends on the surgery, typically several weeks before the procedure</td>
+        </tr>
+        <tr>
+            <td>Directed Blood Donation</td>
+            <td>The donor gives blood specifically for a named recipient (e.g., family or friends).</td>
+            <td>Used in elective surgeries, organ transplants, or when the patient requests blood from a known donor.</td>
+            <td>10-15 minutes</td>
+            <td>Varies, based on the recipient's needs</td>
+        </tr>
+    </tbody>
+</table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer part -->
+    <footer>
+      <!-- <div class="footer-elements">
+        <div class="box1"></div>
+        <div class="box2"></div>
+        <div class="box3"></div>
+      </div> -->
+      <div class="footer-container">
+  
+        <!-- Left Section: Copyright & Legal Links -->
+        <div class="footer-item">
+          <p>&copy; 2024 Blood Life Center. All rights reserved. |
+            <a href="/terms">Terms of Service</a> |
+            <a href="/privacy">Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+      </div>
+      </div>
+  
+    </footer>
+
+
+
+  </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js";
+    import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js";
+   
+    const firebaseConfig = {
+    apiKey: "AIzaSyA7ffiK7-kpaPVw-3S_KD5QgvUpIYErySg",
+    authDomain: "bloodlifecenter.firebaseapp.com",
+    projectId: "bloodlifecenter",
+    storageBucket: "bloodlifecenter.firebasestorage.app",
+    messagingSenderId: "811868551963",
+    appId: "1:811868551963:web:c1c676e200e04ec7d671be"
+  };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+    const db = getDatabase(app);
+
+    // Check User Role and Show Profile
+    async function checkUserProfile() {
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const dbRef = ref(db);
+                try {
+                    const snapshot = await get(child(dbRef, `organizations/${user.uid}`));
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        // alert(`Welcome, ${data.orgName}! You are viewing your organization's profile.`);
+                        window.location.href='orgProfile.html';
+                        
+                    } else {
+                        // Fetch data for other types of users if necessary
+                        const userSnapshot = await get(child(dbRef, `users/${user.uid}`));
+                        if (userSnapshot.exists()) {
+                            const userData = userSnapshot.val();
+                            window.location.href='userProfile.html';
+                        } else {
+                            alert("User data not found. Please contact support.");
+                        }
+                    }
+                } catch (error) {
+                    alert(`Error fetching profile data: ${error.message}`);
+                }
+            } else {
+                alert("You are not logged in. Please log in to view your profile.");
+                window.location.href='main.html';
+            }
+        });
+    }
+
+    // Attach Event Listener to Profile Button
+    document.getElementById("myProfile").addEventListener("click", checkUserProfile);
+</script>
+
+</body>
+
+</html>
